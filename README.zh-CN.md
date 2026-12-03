@@ -1,8 +1,8 @@
-# lit-workflow
+# automatic-lit-workflow
 
 [English](README.md) | **简体中文**
 
-一个用于执行完整文献调研的 Claude Code 插件，从一句话的研究方向出发，最终生成经过核验的阅读计划。整个流程沿引文图谱推进，仅使用开放数据源，并在每个步骤结束后由你确认放行。
+**automatic-lit-workflow** 是一个用于执行完整文献调研的 Claude Code 插件（安装名为 `lit-workflow`，命令形如 `/lit-workflow:*`），从一句话的研究方向出发，最终生成经过核验的阅读计划。整个流程沿引文图谱推进，仅使用开放数据源，并在每个步骤结束后由你确认放行。
 
 本插件面向**生物医学 × AI** 选题设计（例如结合临床问题的医学影像方法），但整套流程适用于 OpenAlex 与 Semantic Scholar 覆盖的任何学科领域。
 
@@ -49,11 +49,11 @@
 在 Claude Code 中运行：
 
 ```text
-/plugin marketplace add yzzhang0423-stu/claude-lit-workflow
-/plugin install lit-workflow@claude-lit-workflow
+/plugin marketplace add yzzhang0423-stu/automatic-lit-workflow
+/plugin install lit-workflow@automatic-lit-workflow
 ```
 
-开启新会话。运行 `claude plugin details lit-workflow@claude-lit-workflow` 应能看到 9 个 skill 和 4 个 agent。插件文件安装在 `~/.claude/plugins/cache/claude-lit-workflow/lit-workflow/<version>/` 下（下文统称为 `<plugin dir>`）。
+开启新会话。运行 `claude plugin details lit-workflow@automatic-lit-workflow` 应能看到 9 个 skill 和 4 个 agent。插件文件安装在 `~/.claude/plugins/cache/automatic-lit-workflow/lit-workflow/<version>/` 下（下文统称为 `<plugin dir>`）。
 
 ### 2. Python 环境
 
@@ -72,7 +72,7 @@ python3 -m venv ~/.config/lit-workflow/venv
 从模板创建 `~/.config/lit-workflow/keys.env` 并限制访问权限：
 
 ```bash
-mkdir -p ~/.config/lit-workflow && curl -fsSL https://raw.githubusercontent.com/yzzhang0423-stu/claude-lit-workflow/main/config/keys.env.example -o ~/.config/lit-workflow/keys.env && chmod 600 ~/.config/lit-workflow/keys.env
+mkdir -p ~/.config/lit-workflow && curl -fsSL https://raw.githubusercontent.com/yzzhang0423-stu/automatic-lit-workflow/main/config/keys.env.example -o ~/.config/lit-workflow/keys.env && chmod 600 ~/.config/lit-workflow/keys.env
 ```
 
 随后填入各项密钥：

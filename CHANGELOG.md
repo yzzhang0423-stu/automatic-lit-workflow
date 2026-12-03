@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 (2026-12-03)
+- Repository and marketplace renamed to `automatic-lit-workflow` (install: `/plugin marketplace add yzzhang0423-stu/automatic-lit-workflow`, then `/plugin install lit-workflow@automatic-lit-workflow`). The plugin name and its commands are unchanged.
+
 ## 0.8.0 (2026-12-03): first public release
 - Portable setup: no machine-specific paths. Projects default to `~/lit-workflow-projects` (`LITWF_PROJECTS`); the launcher picks `LITWF_PYTHON`, `~/.config/lit-workflow/venv`, or `python3`; `requirements.txt` added.
 - Gemini: the official Gemini CLI is supported (`[gemini] backend`, `cli_model`, `LITWF_GEMINI_CMD`); the agy-ask backend is kept. `deep` runs as `critique` with the official CLI.

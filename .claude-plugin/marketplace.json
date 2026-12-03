@@ -1,18 +1,18 @@
 {
-  "name": "claude-lit-workflow",
+  "name": "automatic-lit-workflow",
   "owner": {
     "name": "yzzhang0423-stu",
     "url": "https://github.com/yzzhang0423-stu"
   },
   "metadata": {
-    "description": "lit-workflow: a citation-driven literature-review pipeline plugin for Claude Code"
+    "description": "automatic-lit-workflow: a citation-driven literature-review pipeline plugin for Claude Code"
   },
   "plugins": [
     {
       "name": "lit-workflow",
       "source": "./",
       "description": "Citation-driven literature-review pipeline (biomedicine x AI, open data): scoping, seed papers, citation network, verification, screening, Zotero, reading plan.",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "category": "research"
     }
   ]

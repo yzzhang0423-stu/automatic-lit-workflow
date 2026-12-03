@@ -1,8 +1,8 @@
-# lit-workflow
+# automatic-lit-workflow
 
 **English** | [简体中文](README.zh-CN.md)
 
-A Claude Code plugin that runs a full literature review, from a one-line research direction to a verified reading plan. The pipeline follows citation graphs, uses open data sources only, and asks you to sign off at every step.
+**automatic-lit-workflow** is a Claude Code plugin (installed as `lit-workflow`, commands `/lit-workflow:*`) that runs a full literature review, from a one-line research direction to a verified reading plan. The pipeline follows citation graphs, uses open data sources only, and asks you to sign off at every step.
 
 It was built for **biomedicine × AI** topics, such as medical-imaging methods tied to a clinical question, but the steps work for any field that OpenAlex and Semantic Scholar cover.
 
@@ -49,11 +49,11 @@ Every project is a local git repository (`litwf commit`; nothing is ever pushed)
 In Claude Code:
 
 ```text
-/plugin marketplace add yzzhang0423-stu/claude-lit-workflow
-/plugin install lit-workflow@claude-lit-workflow
+/plugin marketplace add yzzhang0423-stu/automatic-lit-workflow
+/plugin install lit-workflow@automatic-lit-workflow
 ```
 
-Start a new session. `claude plugin details lit-workflow@claude-lit-workflow` should list 9 skills and 4 agents. The plugin files are installed under `~/.claude/plugins/cache/claude-lit-workflow/lit-workflow/<version>/` (called `<plugin dir>` below).
+Start a new session. `claude plugin details lit-workflow@automatic-lit-workflow` should list 9 skills and 4 agents. The plugin files are installed under `~/.claude/plugins/cache/automatic-lit-workflow/lit-workflow/<version>/` (called `<plugin dir>` below).
 
 ### 2. Python environment
 
@@ -72,7 +72,7 @@ python3 -m venv ~/.config/lit-workflow/venv
 Create `~/.config/lit-workflow/keys.env` from the template and make it private:
 
 ```bash
-mkdir -p ~/.config/lit-workflow && curl -fsSL https://raw.githubusercontent.com/yzzhang0423-stu/claude-lit-workflow/main/config/keys.env.example -o ~/.config/lit-workflow/keys.env && chmod 600 ~/.config/lit-workflow/keys.env
+mkdir -p ~/.config/lit-workflow && curl -fsSL https://raw.githubusercontent.com/yzzhang0423-stu/automatic-lit-workflow/main/config/keys.env.example -o ~/.config/lit-workflow/keys.env && chmod 600 ~/.config/lit-workflow/keys.env
 ```
 
 Then fill in the keys:
