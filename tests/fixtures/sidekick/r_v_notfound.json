@@ -1,0 +1,134 @@
+{
+ "verdict": "not_found",
+ "confidence": "high",
+ "matched": null,
+ "mismatches": [],
+ "candidates": [
+  {
+   "item": {
+    "id": "10.1364/ao.11.002635",
+    "type": "journal-article",
+    "title": "Totally Internally Reflecting Thin-Film Optical Cavities",
+    "authors": [
+     {
+      "family": "Boyd",
+      "given": "J. T."
+     }
+    ],
+    "container": {
+     "title": "Applied Optics"
+    },
+    "identifiers": [
+     {
+      "type": "doi",
+      "value": "10.1364/ao.11.002635"
+     }
+    ],
+    "issued": {
+     "year": 1972
+    },
+    "url": "https://doi.org/10.1364/ao.11.002635",
+    "_source": {
+     "service": "crossref-search"
+    }
+   },
+   "registries": [
+    "crossref"
+   ],
+   "score": 0.8162763466042154
+  },
+  {
+   "item": {
+    "id": "10.70413/zdit-v01-i26-s15517",
+    "type": "proceedings-article",
+    "title": "Injuries of the nasal and nasal lateral cavities",
+    "authors": [
+     {
+      "family": "Qurbanov",
+      "given": "Mirvohid"
+     }
+    ],
+    "container": {
+     "title": "Innovative Research in the Modern World, Vol. 1, No. 26 (2022)"
+    },
+    "identifiers": [
+     {
+      "type": "doi",
+      "value": "10.70413/zdit-v01-i26-s15517"
+     }
+    ],
+    "issued": {
+     "year": 2022
+    },
+    "url": "https://doi.org/10.70413/zdit-v01-i26-s15517",
+    "_source": {
+     "service": "crossref-search"
+    }
+   },
+   "registries": [
+    "crossref"
+   ],
+   "score": 0.695757807987916
+  },
+  {
+   "item": {
+    "id": "10.1016/j.otohns.2004.06.466",
+    "type": "journal-article",
+    "title": "Neoplasia: Nasal Cavities, Ethmoid Sinuses",
+    "authors": [
+     {
+      "family": "Osguthorpe",
+      "given": "J David"
+     }
+    ],
+    "container": {
+     "title": "Otolaryngology–Head and Neck Surgery"
+    },
+    "identifiers": [
+     {
+      "type": "doi",
+      "value": "10.1016/j.otohns.2004.06.466"
+     }
+    ],
+    "issued": {
+     "year": 2004
+    },
+    "url": "https://doi.org/10.1016/j.otohns.2004.06.466",
+    "_source": {
+     "service": "crossref-search"
+    }
+   },
+   "registries": [
+    "crossref"
+   ],
+   "score": 0.6813271604938271
+  }
+ ],
+ "_provenance": {
+  "stages_run": [
+   "search"
+  ],
+  "resolved_via": null,
+  "registries_searched": [
+   {
+    "registry": "crossref",
+    "ok": true,
+    "count": 10
+   },
+   {
+    "registry": "pubmed",
+    "ok": true,
+    "count": 0
+   },
+   {
+    "registry": "openalex",
+    "ok": false,
+    "count": 0,
+    "reason": "upstream_error"
+   }
+  ],
+  "caveats": [
+   "no record found in the scholarly registries searched; sources outside them (standards, software repositories, model cards, institutional reports) are not indexed here"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "D1",
+  "name": "short name of the direction",
+  "openalex_search": "3-6 words that would appear in titles or abstracts",
+  "arxiv_query": "3-5 content words (combined with AND)",
+  "pubmed_term": "optional; combine MeSH with title/abstract words, e.g. (\"Tomography, Optical Coherence\"[Mesh] OR \"OCT angiography\"[tiab]) AND retina[tiab]"
+ }
+]

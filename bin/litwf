@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# lit-workflow command-line entry.
+# Python: $LITWF_PYTHON, else the venv in ${LITWF_HOME:-~/.config/lit-workflow}/venv, else python3 on PATH.
+# Needs Python >= 3.11 with httpx and numpy (see requirements.txt).
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV_PY="${LITWF_HOME:-$HOME/.config/lit-workflow}/venv/bin/python"
+if [ -n "$LITWF_PYTHON" ]; then PY="$LITWF_PYTHON"
+elif [ -x "$VENV_PY" ]; then PY="$VENV_PY"
+else PY="python3"; fi
+export PYTHONPATH="$HERE/../scripts${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m litwf.cli "$@"

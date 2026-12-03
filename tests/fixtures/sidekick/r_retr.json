@@ -1,0 +1,25 @@
+{
+ "doi": "10.1016/S0140-6736(97)11096-0",
+ "result": {
+  "isRetracted": true,
+  "hasCorrections": true,
+  "hasConcern": false,
+  "notices": [
+   {
+    "type": "correction",
+    "label": "Correction",
+    "doi": "10.1016/s0140-6736(04)15715-2",
+    "date": "2004-03-06",
+    "source": "retraction-watch"
+   },
+   {
+    "type": "retraction",
+    "label": "Retraction",
+    "doi": "10.1016/s0140-6736(10)60175-4",
+    "date": "2010-02-06",
+    "source": "retraction-watch"
+   }
+  ],
+  "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+ }
+}

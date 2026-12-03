@@ -1,0 +1,25 @@
+# Priority tiers only change ordering, never inclusion (v0.3 section 3).
+# Patterns are case-insensitive shell globs matched against the whole venue name (OpenAlex source,
+# Crossref container-title or S2 venue). `exclude` wins over every tier.
+[journals]
+tier1 = ["Nature", "Nature *"]                       # Nature and Nature-branded journals
+tier2 = ["Cell", "Cell Reports*", "Cell Metabolism", "Cell Systems", "Cell Stem Cell", "Cell Host*Microbe",
+         "Cell Chemical Biology", "Cell Genomics", "Cell Biomaterials",
+         "Science", "Science Advances", "Science Translational Medicine", "Science Immunology",
+         "Science Robotics", "Science Signaling"]
+tier3 = ["IEEE Transactions on Medical Imaging", "Medical Image Analysis",
+         "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+         "IEEE Transactions on Computational Imaging", "IEEE Transactions on Image Processing"]
+exclude = ["Nature Precedings"]
+
+[conferences]
+priority = ["CVPR", "ICCV", "ECCV", "ICML", "ICLR", "NeurIPS", "MICCAI"]
+# full-name fragments that identify the same conferences in proceedings titles
+[conferences.names]
+CVPR = ["computer vision and pattern recognition"]
+ICCV = ["international conference on computer vision"]
+ECCV = ["european conference on computer vision", "computer vision – eccv", "computer vision - eccv"]
+ICML = ["international conference on machine learning"]
+ICLR = ["international conference on learning representations"]
+NeurIPS = ["neural information processing systems", "nips"]
+MICCAI = ["medical image computing and computer assisted intervention", "medical image computing and computer-assisted intervention"]

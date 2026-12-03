@@ -1,0 +1,16 @@
+# Secrets: keys live in ~/.config/lit-workflow/, never in this repo
+*.env
+!*.env.example
+*token*
+!**/*token*.md
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Caches and per-project outputs
+*.db
+*.sqlite
+cache/
+projects/
+.DS_Store
+venv/

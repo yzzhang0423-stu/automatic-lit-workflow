@@ -1,0 +1,1039 @@
+{
+"doi:10.1038/s41467-024-44824-z": {
+"title": [
+"Segment anything in medical images"
+],
+"author": [
+{
+"given": "Jun",
+"family": "Ma",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yuting",
+"family": "He",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-4004-4134",
+"authenticated-orcid": false,
+"given": "Feifei",
+"family": "Li",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Lin",
+"family": "Han",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-8365-7822",
+"authenticated-orcid": false,
+"given": "Chenyu",
+"family": "You",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-9620-3413",
+"authenticated-orcid": false,
+"given": "Bo",
+"family": "Wang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2024,
+1,
+22
+]
+]
+},
+"volume": "15",
+"page": null,
+"container-title": [
+"Nature Communications"
+],
+"type": "journal-article",
+"DOI": "10.1038/s41467-024-44824-z",
+"updated-by": null,
+"issue": "1"
+},
+"doi:10.1038/s41592-020-01008-z": {
+"title": [
+"nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation"
+],
+"author": [
+{
+"given": "Fabian",
+"family": "Isensee",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Paul F.",
+"family": "Jaeger",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Simon A. A.",
+"family": "Kohl",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jens",
+"family": "Petersen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-6626-2463",
+"authenticated-orcid": false,
+"given": "Klaus H.",
+"family": "Maier-Hein",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2020,
+12,
+7
+]
+]
+},
+"volume": "18",
+"page": "203-211",
+"container-title": [
+"Nature Methods"
+],
+"type": "journal-article",
+"DOI": "10.1038/s41592-020-01008-z",
+"updated-by": null,
+"issue": "2"
+},
+"doi:10.1109/CVPR.2016.90": {
+"title": [
+"Deep Residual Learning for Image Recognition"
+],
+"author": [
+{
+"given": "Kaiming",
+"family": "He",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Xiangyu",
+"family": "Zhang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Shaoqing",
+"family": "Ren",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jian",
+"family": "Sun",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2016,
+6
+]
+]
+},
+"volume": null,
+"page": "770-778",
+"container-title": [
+"2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+],
+"type": "proceedings-article",
+"DOI": "10.1109/cvpr.2016.90",
+"updated-by": null,
+"issue": null
+},
+"doi:10.1109/TMI.2018.2845918": {
+"title": [
+"H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation From CT Volumes"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0003-1105-8083",
+"authenticated-orcid": false,
+"given": "Xiaomeng",
+"family": "Li",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-8400-3780",
+"authenticated-orcid": false,
+"given": "Hao",
+"family": "Chen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Xiaojuan",
+"family": "Qi",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-3416-9950",
+"authenticated-orcid": false,
+"given": "Qi",
+"family": "Dou",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Chi-Wing",
+"family": "Fu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-3055-5034",
+"authenticated-orcid": false,
+"given": "Pheng-Ann",
+"family": "Heng",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2018,
+12
+]
+]
+},
+"volume": "37",
+"page": "2663-2674",
+"container-title": [
+"IEEE Transactions on Medical Imaging"
+],
+"type": "journal-article",
+"DOI": "10.1109/tmi.2018.2845918",
+"updated-by": null,
+"issue": "12"
+},
+"doi:10.1038/s41592-099-99999-x": null,
+"doi:10.1016/S0140-6736(97)11096-0": {
+"title": [
+"RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+],
+"author": [
+{
+"given": "AJ",
+"family": "Wakefield",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "SH",
+"family": "Murch",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A",
+"family": "Anthony",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "J",
+"family": "Linnell",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "DM",
+"family": "Casson",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "M",
+"family": "Malik",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "M",
+"family": "Berelowitz",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "AP",
+"family": "Dhillon",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "MA",
+"family": "Thomson",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "P",
+"family": "Harvey",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A",
+"family": "Valentine",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "SE",
+"family": "Davies",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "JA",
+"family": "Walker-Smith",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+1998,
+2
+]
+]
+},
+"volume": "351",
+"page": "637-641",
+"container-title": [
+"The Lancet"
+],
+"type": "journal-article",
+"DOI": "10.1016/s0140-6736(97)11096-0",
+"updated-by": [
+{
+"DOI": "10.1016/s0140-6736(04)15715-2",
+"type": "correction",
+"label": "Correction",
+"source": "retraction-watch",
+"updated": {
+"date-parts": [
+[
+2004,
+3,
+6
+]
+],
+"date-time": "2004-03-06T00:00:00Z",
+"timestamp": 1078531200000
+},
+"record-id": "17269"
+},
+{
+"DOI": "10.1016/s0140-6736(10)60175-4",
+"type": "retraction",
+"label": "Retraction",
+"source": "retraction-watch",
+"updated": {
+"date-parts": [
+[
+2010,
+2,
+6
+]
+],
+"date-time": "2010-02-06T00:00:00Z",
+"timestamp": 1265414400000
+},
+"record-id": "4036"
+}
+],
+"issue": "9103"
+},
+"doi:10.1016/j.media.2024.103280": {
+"title": [
+"TransUNet: Rethinking the U-Net architecture design for medical image segmentation through the lens of transformers"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0009-0001-9536-1161",
+"authenticated-orcid": false,
+"given": "Jieneng",
+"family": "Chen",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-4710-9463",
+"authenticated-orcid": false,
+"given": "Jieru",
+"family": "Mei",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Xianhang",
+"family": "Li",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yongyi",
+"family": "Lu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-3994-5613",
+"authenticated-orcid": false,
+"given": "Qihang",
+"family": "Yu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-4043-3305",
+"authenticated-orcid": false,
+"given": "Qingyue",
+"family": "Wei",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Xiangde",
+"family": "Luo",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-6644-1250",
+"authenticated-orcid": false,
+"given": "Yutong",
+"family": "Xie",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ehsan",
+"family": "Adeli",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yan",
+"family": "Wang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Matthew P.",
+"family": "Lungren",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Shaoting",
+"family": "Zhang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Lei",
+"family": "Xing",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Le",
+"family": "Lu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-5207-9249",
+"authenticated-orcid": false,
+"given": "Alan",
+"family": "Yuille",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-2232-9563",
+"authenticated-orcid": false,
+"given": "Yuyin",
+"family": "Zhou",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2024,
+10
+]
+]
+},
+"volume": "97",
+"page": "103280",
+"container-title": [
+"Medical Image Analysis"
+],
+"type": "journal-article",
+"DOI": "10.1016/j.media.2024.103280",
+"updated-by": null,
+"issue": null
+},
+"search:U-Net: Convolutional Networks for Biomedical Image Segmentation": {
+"title": [
+"U-Net: Convolutional Networks for Biomedical Image Segmentation"
+],
+"author": [
+{
+"given": "Olaf",
+"family": "Ronneberger",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Philipp",
+"family": "Fischer",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas",
+"family": "Brox",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2015
+]
+]
+},
+"volume": null,
+"page": "234-241",
+"container-title": [
+"Lecture Notes in Computer Science",
+"Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015"
+],
+"type": "book-chapter",
+"DOI": "10.1007/978-3-319-24574-4_28",
+"updated-by": null,
+"issue": null
+},
+"arxiv:2304.02643": {
+"title": [
+"Segment Anything"
+],
+"author": [
+{
+"family": "Kirillov"
+},
+{
+"family": "Mintun"
+},
+{
+"family": "Ravi"
+},
+{
+"family": "Mao"
+},
+{
+"family": "Rolland"
+},
+{
+"family": "Gustafson"
+},
+{
+"family": "Xiao"
+},
+{
+"family": "Whitehead"
+},
+{
+"family": "Berg"
+},
+{
+"family": "Lo"
+},
+{
+"family": "Dollár"
+},
+{
+"family": "Girshick"
+}
+],
+"issued": {
+"date-parts": [
+[
+2023
+]
+]
+},
+"volume": null,
+"page": null,
+"container-title": [
+"arXiv"
+],
+"type": "posted-content",
+"DOI": null,
+"updated-by": null,
+"issue": null
+},
+"search:Quantum radiomics graph networks for nasopharyngeal carcinoma recurrence prediction": null,
+"doi:https://doi.org/10.1038/s41467-024-44824-z": {
+"title": [
+"Segment anything in medical images"
+],
+"author": [
+{
+"given": "Jun",
+"family": "Ma",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yuting",
+"family": "He",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-4004-4134",
+"authenticated-orcid": false,
+"given": "Feifei",
+"family": "Li",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Lin",
+"family": "Han",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-8365-7822",
+"authenticated-orcid": false,
+"given": "Chenyu",
+"family": "You",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-9620-3413",
+"authenticated-orcid": false,
+"given": "Bo",
+"family": "Wang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"issued": {
+"date-parts": [
+[
+2024,
+1,
+22
+]
+]
+},
+"volume": "15",
+"page": null,
+"container-title": [
+"Nature Communications"
+],
+"type": "journal-article",
+"DOI": "10.1038/s41467-024-44824-z",
+"updated-by": null,
+"issue": "1"
+}
+}

@@ -1,0 +1,82 @@
+# Cost and size limits. Edit here, not in code.
+
+[scoping]
+max_clarifying_questions = 4
+researchers = 4                 # R1 biomedical problem, R2 AI methods, R3 data and benchmarks, R4 frontier and competition
+researcher_model = "sonnet"
+max_tool_calls_per_researcher = 25   # hard stop, stated in every researcher prompt (raised from 15 after the P2 trial)
+max_rescans = 1                 # extra deep-research run only if you reject every direction
+directions_min = 3
+directions_max = 6
+anchors_min = 5
+anchors_max = 10
+metrics_years = 6               # OpenAlex counts per year for the last N years
+arxiv_window_days = 365
+
+[seeds]
+anchors_min = 3
+max_rounds = 2
+max_nodes = 1500
+second_hop_top_n = 20           # second hop only for the top N of each track
+citers_threshold = 300          # above this, citers are capped to top-cited + recent
+citers_cap_top_cited = 100
+citers_cap_recent = 100
+citers_recent_years = 2
+cocitation_window_years = 5     # B track: only citers from the last N years count
+cocitation_min_raw = 3          # raw co-citation counts below this are ignored
+s2_hop2_top_n = 10              # S2 references/citations for the top N per track in hop 2 (S2 is slow: 0.4 req/s)
+track_top_n = 60                # rows kept in ranks_A/B/C.csv (spec: 50-70)
+c_bio_filter = true             # C track: require a biomedical topic profile (OpenAlex topics in Health / Life Sciences)
+c_bio_min_share = 0.25          # ... share of topic scores in those domains (e.g. U-Net 0.15, DeepLab 0, a clinical imaging dataset 0.26)
+screen_batch = 20               # S3 abstract-screener batch size
+spotcheck_share = 0.10          # S3: share of screened papers the coordinator re-scores
+spotcheck_max_disagreement = 0.20
+extract_top_n = 35              # S5 field extraction (spec: 30-40)
+extract_batch = 6               # S5 field-extractor batch size (spec: 5-8)
+shortlist_n = 8                 # S6 papers left after hard checks
+precedent_months = 18
+gemini_overlap_min = 0.30       # G1: below this share of Gemini's valid papers already in the graph, stop and ask
+haiku_max_tool_calls = 12       # hard stop written into every Haiku prompt
+
+[network]
+max_nodes = 3000
+second_hop_top_n = 50
+clusters_min = 5
+clusters_max = 12
+min_cluster_size = 5            # smaller communities are merged into "unclustered"
+attach_min_share = 0.5          # a leftover joins the cluster holding >= this share of its total similarity
+attach_min_weight = 0.05        # ... and >= this summed similarity (isolated papers stay unclustered)
+max_main_lineages = 3
+render_max_nodes = 400
+
+[library]
+max_papers = 250
+per_cluster_top_cited = 15
+per_cluster_newest = 5
+track_top_n = 20                # from each of ranks_A/B/C.csv
+
+[screen]
+tiers = ["core", "related", "background", "exclude"]
+core_min = 10
+core_max = 20                   # gap_table.md rows
+batch = 25
+
+[reading]
+compare_top_n = 15              # S7: a paper in the top N of one outline but not the other is a disagreement
+
+[gemini]
+backend = "auto"                        # auto | gemini-cli | agy-ask  (auto: from the command name, see README)
+cli_model = ""                          # gemini-cli only; empty = the CLI's default model
+# The two models below are Antigravity model ids, used only with the agy-ask backend.
+critique_model = "gemini-4-neon-high"   # every `litwf gemini critique` call unless --model is given
+g2_model = "gemini-4-neon-high"         # step-2 G2 (--checkpoint G2); a cheaper choice is "gemini-3.8-flash-medium"
+g2_skip_when_g1_empty = true            # skip G2 when G1 added no paper and left nothing to web-check
+
+[zotero]
+collection = "lit-workflow"
+collection_key = ""              # empty: find the top-level collection by name, create it if missing
+batch = 50
+
+[budget]
+openalex_usd_per_project = 0.25
+gemini_deep_runs_per_checkpoint = 1

@@ -1,0 +1,122 @@
+# Source registry used by litwf.common.fetch.
+# rate = max requests per second set by the script (measured limit or terms, minus a margin).
+# auth: where the credential goes. key = name in ~/.config/lit-workflow/keys.env (or a special loader).
+# required_for: pipeline steps that cannot run without it; fallback: sources to use instead.
+
+[openalex]
+base = "https://api.openalex.org"
+rate = 8
+auth = { mode = "query", param = "api_key", key = "OPENALEX_API_KEY" }
+cost_header = "x-ratelimit-cost-usd"
+remaining_header = "x-ratelimit-remaining-usd"
+pause_below_usd = 0.10
+required_for = [2, 3, 4]
+fallback = ["s2", "opencitations"]
+notes = "Free key = $1/day. Single work $0, filter $0.0001, search $0.001. group_by needs per_page=200."
+
+[s2]
+base = "https://api.semanticscholar.org/graph/v1"
+rate = 0.4          # measured 2026-12-01: /paper/batch with the Asta key returns 429 at 1 request per 1.2 s
+retries = 4
+backoff_s = 3
+auth = { mode = "header", header = "x-api-key", key = "S2_API_KEY", alt_key = "ASTA_API_KEY" }
+fallback = ["asta", "opencitations"]
+notes = "The Asta key is accepted by S2 REST. Non-commercial research use only."
+
+[asta]
+base = "https://asta-tools.allen.ai/mcp/v1"
+rate = 5
+auth = { mode = "header", header = "x-api-key", key = "ASTA_API_KEY" }
+fallback = []
+notes = "MCP over streamable HTTP. First get_paper/get_citations call can take 30-90 s. Non-commercial only; <=10 req/s per endpoint."
+
+[pubmed]
+base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+rate = 8
+rate_without_key = 2.5
+auth = { mode = "query", param = "api_key", key = "NCBI_API_KEY", optional = true }
+extra_params = { tool = "lit-workflow" }
+required_for = [1, 2, 4]
+
+[icite]
+base = "https://icite.od.nih.gov/api"
+rate = 3
+required_for = [2, 3]
+fallback = ["openalex"]
+
+[arxiv]
+base = "https://export.arxiv.org/api"
+rate = 0.33         # arXiv terms: at most 1 request per 3 s for ALL automated access; arxiv_html shares this bucket
+bucket = "arxiv"
+breaker_on = [403]  # 2026-12-01: this IP got HTTP 403 after HTML + API requests ran faster than that; stop at once
+breaker_cooldown_s = 3600  # 2026-12-02: 403 came back an hour after a good request; later commands skip arXiv for 1 h
+backoff_s = 3       # all queries go to /query (search_query or id_list); max_results=0 returns HTTP 500
+required_for = [1, 2, 3]
+
+[crossref]
+base = "https://api.crossref.org"
+rate = 5
+auth = { mode = "mailto", key = "CONTACT_EMAIL", optional = true }
+
+[opencitations]
+base = "https://opencitations.net/index/coci/api/v1"
+rate = 2
+
+[hf_daily]
+base = "https://huggingface.co/api"
+rate = 1
+
+[github]
+base = "https://api.github.com"
+rate = 5
+auth = { mode = "bearer", loader = "gh_token", optional = true }
+
+[openreview]
+base = "https://api2.openreview.net"
+rate = 1
+auth = { mode = "bearer", loader = "openreview_token" }
+fallback = ["venues", "arxiv"]
+notes = "Anonymous note reads are blocked by a challenge. Token expires after ~1 day; the user renews it with `litwf openreview-login`."
+
+[sidekick]
+base = "https://scholar-sidekick.com/api/mcp"
+rate = 0.5
+auth = { mode = "bearer", loader = "sidekick_key" }
+batch_max = 25
+required_for = [1, 2, 4, 6]
+notes = "120 requests/min; one tool call costs 3-4 with session setup, so reuse one session per batch run."
+
+[zotero_web]
+base = "https://api.zotero.org"
+rate = 1
+auth = { mode = "header", header = "Zotero-API-Key", key = "ZOTERO_API_KEY" }
+required_for = [6]
+
+[zotero_local]
+base = "http://localhost:23119/api/users/0"
+rate = 20
+
+[europepmc]
+base = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+rate = 2
+notes = "Open full-text XML (fullTextXML) and search only; its citations endpoint is too slow for edges."
+
+[arxiv_html]
+base = "https://arxiv.org/html"
+rate = 0.33
+bucket = "arxiv"
+breaker_on = [403]
+breaker_cooldown_s = 3600  # same bucket as [arxiv]
+notes = "HTML full text of recent arXiv papers (not every paper has one)."
+
+[web]
+base = "https://example.org"
+rate = 1
+retries = 1
+notes = "Generic reachability checks of dataset and code links (hard checks). Callers pass `base`."
+
+[github_search]
+base = "https://api.github.com"
+rate = 0.4
+auth = { mode = "bearer", loader = "gh_token", optional = true }
+notes = "Search endpoints allow 30 requests/min with a token (10 without)."

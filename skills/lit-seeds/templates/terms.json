@@ -1,0 +1,8 @@
+{
+  "tasks": ["vessel segmentation", "vascular topology quantification"],
+  "modalities": ["OCTA", "optical coherence tomography angiography"],
+  "mechanisms": ["skeletonization", "topology-preserving loss"],
+  "datasets": ["OCTA-500", "ROSE"],
+  "method_synonyms": ["centerline extraction", "vessel graph"],
+  "queries": ["retinal OCTA vessel segmentation", "OCTA topology biomarker", "diabetic retinopathy microvasculature imaging"]
+}

@@ -1,0 +1,6 @@
+{
+  "1": {"name": "Topology-preserving segmentation losses", "role": "main", "lineage": "L1",
+        "representatives": ["W0000000001", "W0000000002"], "why": "most cited: clDice; newest: graph-based topology losses"},
+  "2": {"name": "Retinal OCTA imaging", "role": "main", "lineage": "L2", "representatives": ["W0000000003"], "why": "..."},
+  "3": {"name": "Retinal OCTA datasets", "role": "branch", "lineage": null, "representatives": ["W0000000004"], "why": "..."}
+}

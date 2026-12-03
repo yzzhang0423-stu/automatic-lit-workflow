@@ -1,0 +1,22 @@
+{
+  "name": "lit-workflow",
+  "version": "0.8.0",
+  "description": "Citation-driven literature-review pipeline for Claude Code (built for biomedicine x AI), open data only, steps 0-7 with a human sign-off gate at each exit: health check, scoping, seed papers, citation network and lineages, verified master library, screening, Zotero push, reading plan.",
+  "author": {
+    "name": "yzzhang0423-stu",
+    "url": "https://github.com/yzzhang0423-stu"
+  },
+  "homepage": "https://github.com/yzzhang0423-stu/claude-lit-workflow",
+  "repository": "https://github.com/yzzhang0423-stu/claude-lit-workflow",
+  "license": "MIT",
+  "keywords": [
+    "literature-review",
+    "systematic-review",
+    "citation-graph",
+    "research",
+    "biomedicine",
+    "openalex",
+    "semantic-scholar",
+    "zotero"
+  ]
+}

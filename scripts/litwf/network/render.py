@@ -1,0 +1,104 @@
+"""Step 3: static HTML citation map (inline SVG, no external services).
+
+    litwf render-network <project>   -> 03_network/network.html
+
+Nodes: x = publication year, y = cluster band, radius ~ log citations, colour = cluster; seeds are outlined.
+Only the `render_max_nodes` most cited papers (always including seeds) and the citation edges among them are drawn.
+Cluster names come from 03_network/cluster_names.json when it exists.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import html
+import json
+import math
+from pathlib import Path
+
+from ..common import config, ledger, state
+from ..seeds.graphdb import Graph
+
+PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2", "#edc948", "#b07aa1", "#ff9da7", "#9c755f",
+           "#86bcb6", "#d37295", "#a0cbe8"]
+
+
+def load_clusters(root: Path) -> list[dict]:
+    with open(root / "03_network" / "clusters.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def cluster_names(root: Path) -> dict[str, dict]:
+    p = root / "03_network" / "cluster_names.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def build(rows: list[dict], edges: list[tuple[str, str]], names: dict, max_nodes: int, title: str) -> str:
+    rows = [r for r in rows if r.get("year")]
+    keep = sorted(rows, key=lambda r: (-int(r["seed"]), -int(r["cited_by"] or 0)))[:max_nodes]
+    ids = {r["id"] for r in keep}
+    clusters = sorted({int(r["cluster"]) for r in keep}, key=lambda c: (c == 0, c))
+    band = {c: i for i, c in enumerate(clusters)}
+    years = sorted(int(r["year"]) for r in keep) or [2000]
+    y0, y1 = years[len(years) // 20], years[-1]  # 5th percentile: older papers are pinned to the left edge
+    W, H, L, T, BH = 1100, 70 * max(1, len(clusters)) + 60, 190, 30, 70
+    xs = lambda y: L + (W - L - 30) * ((max(y, y0) - y0) / max(1, y1 - y0))  # noqa: E731
+    pos = {}
+    for r in keep:
+        hsh = int(hashlib.md5(r["id"].encode()).hexdigest()[:8], 16)
+        jitter_x = ((hsh % 1000) / 1000 - 0.5) * (W - L) / max(8, (y1 - y0 + 1)) * 0.8
+        jitter_y = (((hsh // 1000) % 1000) / 1000 - 0.5) * (BH - 18)
+        pos[r["id"]] = (xs(int(r["year"])) + jitter_x, T + band[int(r["cluster"])] * BH + BH / 2 + jitter_y)
+    parts = []
+    for a, b in edges:
+        if a in ids and b in ids:
+            (x1, y1_), (x2, y2) = pos[a], pos[b]
+            parts.append(f'<line x1="{x1:.1f}" y1="{y1_:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="e"/>')
+    for c in clusters:
+        y = T + band[c] * BH
+        nm = (names.get(str(c)) or {}).get("name") or ("unclustered" if c == 0 else f"cluster {c}")
+        role = (names.get(str(c)) or {}).get("role", "")
+        parts.append(f'<rect x="0" y="{y}" width="{W}" height="{BH}" class="band{band[c] % 2}"/>')
+        parts.append(f'<text x="8" y="{y + BH / 2 + 4}" class="lab">{html.escape(f"{c}. {nm}"[:30])}'
+                     f'{" (" + html.escape(role) + ")" if role else ""}</text>')
+    for yr in range(y0, y1 + 1, max(1, (y1 - y0) // 10 or 1)):
+        lab = f"≤{yr}" if yr == y0 and years[0] < y0 else str(yr)
+        parts.append(f'<text x="{xs(yr):.1f}" y="{H - 10}" class="yr">{lab}</text>')
+    for r in keep:
+        x, y = pos[r["id"]]
+        rad = 2.5 + 1.6 * math.log1p(int(r["cited_by"] or 0))
+        col = PALETTE[(int(r["cluster"]) - 1) % len(PALETTE)] if int(r["cluster"]) else "#999999"
+        tip = html.escape(f"{r['title']} ({r['year']}) {r['identifier']} | cited {r['cited_by']} | cluster {r['cluster']}")
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad:.1f}" fill="{col}" class="{"seed" if r["seed"] == "1" else "n"}">'
+                     f'<title>{tip}</title></circle>')
+    svg = f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img">{"".join(parts)}</svg>'
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Citation map</title>
+<style>
+:root {{ --bg:#ffffff; --fg:#1f2328; --muted:#6e7781; --band0:#f6f8fa; --band1:#ffffff; --edge:rgba(80,80,80,.12); }}
+@media (prefers-color-scheme: dark) {{ :root {{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --band0:#161b22;
+  --band1:#0d1117; --edge:rgba(200,200,200,.10); }} }}
+body {{ background:var(--bg); color:var(--fg); font:14px system-ui, sans-serif; margin:0; padding:16px; }}
+svg {{ width:100%; height:auto; }} .e {{ stroke:var(--edge); stroke-width:.6; }}
+.band0 {{ fill:var(--band0); }} .band1 {{ fill:var(--band1); }} .lab {{ fill:var(--fg); font-size:12px; }}
+.yr {{ fill:var(--muted); font-size:11px; text-anchor:middle; }} .n {{ opacity:.85; }}
+.seed {{ stroke:var(--fg); stroke-width:2; }} p {{ color:var(--muted); max-width:70ch; }}
+</style></head><body><h1>{html.escape(title)}</h1>
+<p>{len(keep)} papers (most cited, seeds outlined) of {len(rows)}; x = year, rows = clusters, size = citations.
+Hover a node for its title and identifier. Generated by lit-workflow from open citation data.</p>
+{svg}</body></html>"""
+
+
+def main(args) -> int:
+    root = state.project_dir(args.project)
+    lim = config.limits()["network"]
+    rows = load_clusters(root)
+    g = Graph(root / "03_network" / "graph_expanded.db")
+    edges = list(g.con.execute("SELECT DISTINCT citing, cited FROM edges"))
+    g.close()
+    st = state.load(root)
+    out = root / "03_network" / "network.html"
+    out.write_text(build(rows, edges, cluster_names(root), lim["render_max_nodes"], f"Citation map: {st['project']}"),
+                   encoding="utf-8")
+    ledger.log(root, "S3.5 network.html", [f"{min(len(rows), lim['render_max_nodes'])} nodes drawn"])
+    print(f"-> {out}")
+    return 0
